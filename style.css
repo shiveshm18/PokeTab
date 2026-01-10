@@ -130,3 +130,16 @@ button:hover {
   margin-right: 5px;
   text-transform: capitalize;
 }
+
+.abilities {
+  margin-top: 8px;
+}
+
+.normal-abilities {
+  color: #444;
+}
+
+.hidden-ability {
+  color: crimson;
+  font-weight: 600;
+}

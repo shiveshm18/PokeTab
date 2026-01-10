@@ -32,6 +32,8 @@ function findPokemon(){
 function displayPokemon(pokemon){
     const info = document.getElementById('pokemon-info');
     const imgsrc = pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default;
+    const normalAbilities = pokemon.abilities.filter(a => !a.is_hidden).map(a => a.ability.name).join(", ");
+    const hiddenAbility = pokemon.abilities.find(a => a.is_hidden)?.ability.name || "None";
 
     info.innerHTML = ` <div class='pokemon-name'><h2>${pokemon.name}</h2></div>
                       <div class='pokemon-img'><img src='${imgsrc}' alt='${pokemon.name}'></div>
@@ -40,6 +42,14 @@ function displayPokemon(pokemon){
                         <p><strong>Weight: </strong>${pokemon.weight / 10}kg</p>
                         <p><strong>Type:</strong>
                            ${pokemon.types.map(type =>`<span class="type">${type.type.name}</span>`).join('')}</p>
+                      </div> 
+                      <div class="abilities">
+                        <strong>Abilities:</strong>
+                        <span class="normal-abilities">${normalAbilities}</span>
+                      </div>
+                      <div class="hidden-ability">
+                        <strong>Hidden Ability:</strong>
+                        <span>${hiddenAbility}</span>
                       </div> `
 }
 
