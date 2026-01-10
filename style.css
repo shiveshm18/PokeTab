@@ -141,6 +141,7 @@ button:hover {
 }
 
 .hidden-ability {
+  margin-top: 8px;
   color: crimson;
   font-weight: 600;
 }
