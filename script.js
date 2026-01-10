@@ -47,7 +47,7 @@ function displayPokemon(pokemon){
                         </div>
                         <div class="hidden-ability">
                             <strong>Hidden Ability:</strong>
-                            <span>${hiddenAbility}</span>
+                            <span style="color: black;">${hiddenAbility}</span>
                         </div>
                         <p><strong>Height: </strong>${pokemon.height / 10}m</p>
                         <p><strong>Weight: </strong>${pokemon.weight / 10}kg</p>
