@@ -31,14 +31,16 @@ function findPokemon(){
  
 function displayPokemon(pokemon){
     const info = document.getElementById('pokemon-info');
-    info.innerHTML = `<div class='pokemon-name'><h2>${pokemon.name}</h2></div>
-                      <div class='pokemon-img'><img src="${pokemon.sprites.front_default}" alternate='${pokemon.name}'></div>
+    const imgsrc = pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default;
+
+    info.innerHTML = ` <div class='pokemon-name'><h2>${pokemon.name}</h2></div>
+                      <div class='pokemon-img'><img src='${imgsrc}' alt='${pokemon.name}'></div>
                       <div class='pokemon-details'>
                         <p><strong>Height: </strong>${pokemon.height / 10}m</p>
                         <p><strong>Weight: </strong>${pokemon.weight / 10}kg</p>
                         <p><strong>Type:</strong>
                            ${pokemon.types.map(type =>`<span class="type">${type.type.name}</span>`).join('')}</p>
-                      </div>`
+                      </div> `
 }
 
 function displayError(message) {
@@ -47,4 +49,5 @@ function displayError(message) {
 }
 
 btn.addEventListener('click', findPokemon);
+
 
