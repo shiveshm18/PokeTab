@@ -1,3 +1,4 @@
+
 const input = document.getElementById("search-input");
 const btn = document.getElementById('search-btn');
 
